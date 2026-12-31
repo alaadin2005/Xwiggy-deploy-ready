@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: food
+resources:
+  - k8s/namespace.yaml
+  - k8s/mysql.yaml
+  - k8s/app.yaml
+configMapGenerator:
+  - name: db-init
+    files: [db/init.sql]
+generatorOptions:
+  disableNameSuffixHash: true
